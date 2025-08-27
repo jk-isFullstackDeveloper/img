@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+imagehash
+numpy
+opencv-python
+motor
+pymongo
+python-jose[cryptography]
+passlib[bcrypt]
+jinja2
+aiofiles
+python-dotenv

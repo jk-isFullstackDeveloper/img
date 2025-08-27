@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(curl:*)",
+      "Bash(start index.html)",
+      "Bash(start http://localhost:3000)",
+      "Bash(npx create-next-app@latest:*)",
+      "Bash(npx --yes create-next-app@latest image-fingerprint-nextjs --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --eslint --no-turbopack)",
+      "Bash(npm install:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(start test-api.html)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

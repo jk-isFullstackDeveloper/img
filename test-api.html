@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Image Fingerprint API Test</h1>
+    
+    <h2>Upload Test</h2>
+    <input type="file" id="uploadFile" accept="image/*">
+    <button onclick="testUpload()">Upload</button>
+    <div id="uploadResult"></div>
+    
+    <h2>Verify Test</h2>
+    <input type="file" id="verifyFile" accept="image/*">
+    <button onclick="testVerify()">Verify</button>
+    <div id="verifyResult"></div>
+    
+    <h2>Gallery Test</h2>
+    <button onclick="testGallery()">Load Gallery</button>
+    <div id="galleryResult"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        
+        async function testUpload() {
+            const fileInput = document.getElementById('uploadFile');
+            const file = fileInput.files[0];
+            if (!file) {
+                alert('Please select a file');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('apply_watermark', 'false');
+            
+            try {
+                const response = await fetch(`${API_BASE}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                document.getElementById('uploadResult').innerHTML = `<pre>${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('uploadResult').innerHTML = `Error: ${error.message}`;
+            }
+        }
+        
+        async function testVerify() {
+            const fileInput = document.getElementById('verifyFile');
+            const file = fileInput.files[0];
+            if (!file) {
+                alert('Please select a file');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch(`${API_BASE}/verify`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                document.getElementById('verifyResult').innerHTML = `<pre>${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('verifyResult').innerHTML = `Error: ${error.message}`;
+            }
+        }
+        
+        async function testGallery() {
+            try {
+                const response = await fetch(`${API_BASE}/fingerprints`);
+                const result = await response.json();
+                document.getElementById('galleryResult').innerHTML = `<pre>Found ${result.length} images</pre>`;
+            } catch (error) {
+                document.getElementById('galleryResult').innerHTML = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

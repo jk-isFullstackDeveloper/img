@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image System</h1>
+            <p>Upload, fingerprint, and verify image authenticity</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('upload')">Upload & Fingerprint</button>
+            <button class="tab-button" onclick="switchTab('verify')">Verify Image</button>
+            <button class="tab-button" onclick="switchTab('gallery')">Gallery</button>
+        </div>
+
+        <div id="upload-tab" class="tab-content active">
+            <div class="upload-section">
+                <h2>Upload New Image</h2>
+                <form id="upload-form">
+                    <div class="drop-zone" id="drop-zone">
+                        <p>Drop image here or click to select</p>
+                        <input type="file" id="file-input" accept="image/*" hidden>
+                    </div>
+                    
+                    <div class="preview-container" id="upload-preview" style="display: none;">
+                        <img id="preview-image" src="" alt="Preview">
+                        <div class="image-info" id="image-info"></div>
+                    </div>
+
+                    <div class="watermark-options">
+                        <label>
+                            <input type="checkbox" id="apply-watermark"> Apply Watermark
+                        </label>
+                        <input type="text" id="watermark-text" placeholder="Watermark text" style="display: none;">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Upload & Generate Fingerprint</button>
+                </form>
+
+                <div id="upload-result" class="result-section" style="display: none;">
+                    <h3> Generated</h3>
+                    <div class="fingerprint-display">
+                        <div class="hash-item">
+                            <span class="hash-label">Perceptual Hash:</span>
+                            <span class="hash-value" id="phash"></span>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-label">Average Hash:</span>
+                            <span class="hash-value" id="ahash"></span>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-label">Difference Hash:</span>
+                            <span class="hash-value" id="dhash"></span>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-label">Wavelet Hash:</span>
+                            <span class="hash-value" id="whash"></span>
+                        </div>
+                        <div class="hash-item">
+                            <span class="hash-label">Color Hash:</span>
+                            <span class="hash-value" id="chash"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="verify-tab" class="tab-content">
+            <div class="verify-section">
+                <h2>Verify Image</h2>
+                <form id="verify-form">
+                    <div class="drop-zone" id="verify-drop-zone">
+                        <p>Drop image to verify or click to select</p>
+                        <input type="file" id="verify-file-input" accept="image/*" hidden>
+                    </div>
+                    
+                    <div class="preview-container" id="verify-preview" style="display: none;">
+                        <img id="verify-preview-image" src="" alt="Preview">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Verify Image</button>
+                </form>
+
+                <div id="verify-result" class="result-section" style="display: none;">
+                    <h3>Verification Results</h3>
+                    <div class="verification-display">
+                        <div class="match-percentage">
+                            <div class="percentage-circle" id="match-circle">
+                                <span id="match-percentage">0%</span>
+                            </div>
+                            <p id="match-status"></p>
+                        </div>
+                        <div class="platform-badge" id="platform-badge" style="display: none;">
+                            <div class="badge-container">
+                                <div class="badge-icon">✓</div>
+                                <div class="badge-text">
+                                    <h3>PLATFORM VERIFIED</h3>
+                                    <p>Image Fingerprint App Certified</p>
+                                </div>
+                            </div>
+                            <div class="platform-details" id="platform-details"></div>
+                        </div>
+                        <div class="app-origin" id="app-origin" style="display: none;">
+                            <h4>App Origin Detection</h4>
+                            <div class="origin-status" id="origin-status"></div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidence-fill"></div>
+                                <span class="confidence-text" id="confidence-text">0%</span>
+                            </div>
+                        </div>
+                        <div class="modifications" id="modifications-list"></div>
+                        <div class="tampering-section" id="tampering-section" style="display: none;">
+                            <h4>Tampering Analysis</h4>
+                            <ul id="tampering-list"></ul>
+                        </div>
+                        <div class="hash-differences" id="hash-differences"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="gallery-tab" class="tab-content">
+            <div class="gallery-section">
+                <h2>Fingerprinted Images</h2>
+                <div class="gallery-grid" id="gallery-grid">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
